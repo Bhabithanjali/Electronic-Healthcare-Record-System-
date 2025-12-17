@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Data Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Patient's Medical Record</h1>
+    
+    <div class="container">
+        <h2>Add Patient Record</h2>
+        <form action="/" method="POST">
+            <label for="patient_name">Name:</label>
+            <input type="text" id="patient_name" name="patient_name" required><br>
+            
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" required><br>
+            
+            <label for="medical_history">Medical History:</label>
+            <textarea id="medical_history" name="medical_history" required></textarea><br>
+            
+            <button type="submit">Submit</button>
+        </form>
+
+        <h2>Blockchain Data</h2>
+        <div id="blockchain">
+            {% for block in chain_data %}
+                <div class="block">
+                    <h3>Block {{ block.index }}</h3>
+                    <p><strong>Timestamp:</strong> {{ block.timestamp }}</p>
+                    <p><strong>Data:</strong> {{ block.data | tojson }}</p>
+                    <p><strong>Previous Hash:</strong> {{ block.previous_hash }}</p>
+                    <p><strong>Hash:</strong> {{ block.hash }}</p>
+                </div>
+                <hr>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
